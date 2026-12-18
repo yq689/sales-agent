@@ -1,0 +1,22 @@
+# 运行时数据库（由 node db/database.js 从 data/companies.json 重建）
+db/*.db
+db/*.db-wal
+db/*.db-shm
+
+# 运行日志与生成的邮件/批次产物
+logs/
+*.log
+
+# 依赖
+node_modules/
+
+# 系统/编辑器文件
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# 临时文件
+*.tmp
+_tmp*

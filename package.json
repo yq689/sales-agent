@@ -1,0 +1,11 @@
+{
+  "name": "huashun-sales-agent",
+  "version": "1.0.0",
+  "description": "华顺商旅销售部智能体（海外展会客源）— 独立运行",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/acceptance.test.js"
+  },
+  "engines": { "node": ">=22.5.0" }
+}

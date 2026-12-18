@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>华顺商旅 · 销售部智能体（海外展会客源）</title>
+<link rel="stylesheet" href="/static/style.css?v=1">
+</head>
+<body>
+
+<!-- 登录 -->
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="login-brand">华顺商旅 <span>HUASHUN</span></div>
+    <h1>销售部智能体</h1>
+    <p class="login-sub">海外展会客源 · 共享线索池</p>
+    <input id="loginUser" placeholder="用户名" value="sales01" autocomplete="off">
+    <input id="loginPass" type="password" placeholder="密码" value="Sales@123">
+    <button id="loginBtn" class="btn btn-primary btn-block">登录</button>
+    <div class="login-hint">演示账号：sales01 / sales02（销售）· manager（经理）· admin（管理部）　密码见交付说明</div>
+    <div id="loginErr" class="login-err"></div>
+  </div>
+</div>
+
+<!-- 主应用 -->
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="side-brand">华顺<span>商旅</span></div>
+    <div class="side-sub">销售部智能体 v1.0</div>
+    <nav>
+      <button class="nav-item active" data-view="dashboard"><span class="ico">▦</span>工作台</button>
+      <button class="nav-item" data-view="pool"><span class="ico">◎</span>共享线索池</button>
+      <button class="nav-item" data-view="mine"><span class="ico">✦</span>我的线索</button>
+      <button class="nav-item" data-view="batches"><span class="ico">▤</span>每日批次</button>
+      <button class="nav-item admin-only" data-view="admin"><span class="ico">⚙</span>管理统计</button>
+    </nav>
+    <div class="side-foot">
+      <div id="agentStatus" class="agent-status"><span class="dot"></span> 子Agent在线</div>
+      <div id="userBox" class="user-box"></div>
+      <button id="logoutBtn" class="btn btn-ghost btn-block">退出登录</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb" id="crumb">工作台</div>
+      <div class="topbar-right">
+        <span class="snapshot" id="snapshot"></span>
+      </div>
+    </header>
+
+    <!-- 工作台 -->
+    <section id="view-dashboard" class="view active">
+      <div class="hero">
+        <div>
+          <h2>海外展会客源 · 工作台</h2>
+          <p>自动发现欧美澳非展会中的中国参展企业，核验官网与公开电话，评分后进入共享线索池。</p>
+        </div>
+        <button class="btn btn-primary" onclick="App.go('pool')">进入线索池 →</button>
+      </div>
+      <div class="stat-grid" id="statGrid"></div>
+      <div class="panel">
+        <div class="panel-hd"><h3>今日批次状态</h3><span id="batchBadge" class="badge">—</span></div>
+        <div id="batchSummary" class="batch-summary">加载中…</div>
+      </div>
+      <div class="panel">
+        <div class="panel-hd"><h3>目标展会（真实公开信息）</h3></div>
+        <div id="exhibitionList" class="exh-list">加载中…</div>
+      </div>
+      <div class="notice">
+        <b>数据真实性说明：</b>企业名称、行业、城市、官网、电话均来自公开企业名录/官网，全部保留来源URL与来源等级。未公开电话一律显示「未公开电话」，绝不编造。邮件默认仅生成预览、不真实外发。
+      </div>
+    </section>
+
+    <!-- 共享线索池 -->
+    <section id="view-pool" class="view">
+      <div class="panel">
+        <div class="panel-hd"><h3>搜索线索（搜索即临时占用 48 小时）</h3></div>
+        <div class="filter-row">
+          <select id="fRegion"><option value="all">全部区域</option><option value="europe">欧洲</option><option value="north_america">北美</option><option value="south_america">南美</option><option value="oceania">大洋洲</option><option value="africa">非洲</option></select>
+          <select id="fIndustry"><option value="all">全部行业</option><option value="heavy">重工</option><option value="tech">科技</option><option value="robot">机器人</option><option value="energy">能源</option><option value="medical">医疗</option><option value="logistics">物流货代</option></select>
+          <select id="fReco"><option value="all">全部等级</option><option value="strong">强推荐</option><option value="attempt">可尝试</option><option value="weak">不建议</option></select>
+          <input id="fKeyword" placeholder="关键词：公司名/产品">
+          <label class="chk"><input type="checkbox" id="fHasPhone"> 仅看有电话</label>
+          <button id="searchBtn" class="btn btn-primary">搜索占用</button>
+        </div>
+        <div id="searchSummary" class="search-summary"></div>
+      </div>
+      <div id="poolList" class="lead-list"></div>
+    </section>
+
+    <!-- 我的线索 -->
+    <section id="view-mine" class="view">
+      <div class="panel">
+        <div class="panel-hd">
+          <h3>我的线索</h3>
+          <button class="btn btn-outline" id="exportBtn">导出 27 列 Excel</button>
+        </div>
+        <div id="mineList" class="lead-list">加载中…</div>
+      </div>
+    </section>
+
+    <!-- 每日批次 -->
+    <section id="view-batches" class="view">
+      <div class="panel">
+        <div class="panel-hd"><h3>每日批次与执行状态</h3><button id="rerunBtn" class="btn btn-outline admin-only">手动重跑</button></div>
+        <div id="batchList" class="batch-list">加载中…</div>
+      </div>
+    </section>
+
+    <!-- 管理统计 -->
+    <section id="view-admin" class="view">
+      <div class="stat-grid" id="adminStats"></div>
+      <div class="panel">
+        <div class="panel-hd"><h3>操作审计</h3></div>
+        <div id="auditList" class="audit-list">加载中…</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- 详情弹窗 -->
+<div id="modal" class="modal hidden">
+  <div class="modal-box">
+    <button class="modal-close" onclick="App.closeModal()">×</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="/static/app.js?v=1"></script>
+</body>
+</html>
