@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>联系我们｜北京华顺国际旅行社有限公司</title>
+<meta name="description" content="联系北京华顺国际旅行社有限公司：服务热线 400-182-7836，7×24 小时机票查询与预订，支持电话、企业微信、企业邮箱提交差旅需求。">
+<meta name="theme-color" content="#1a4fd6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="联系我们｜北京华顺国际旅行社有限公司">
+<meta property="og:description" content="服务热线 400-182-7836，7×24 小时提供国内国际机票查询、预订与差旅服务。">
+<link rel="stylesheet" href="assets/style.css">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body data-page="contact">
+<a class="skip-link" href="#main">跳转到主要内容</a>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="华顺商旅 首页">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32"><path d="M4 19l12-4 12-6-5 11-8 2-3 6-2-6-6-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+      <span class="brand-text">华顺商旅<small>HUASHUN TRAVEL</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="展开导航菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <a href="index.html" data-nav="home">首页</a>
+      <a href="about.html" data-nav="about">关于我们</a>
+      <a href="index.html#services" data-nav="services">业务与服务</a>
+      <a href="index.html#advantages" data-nav="advantages">服务优势</a>
+      <a href="contact.html" data-nav="contact" class="nav-cta">联系我们</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="container">
+      <p class="eyebrow">联系我们</p>
+      <h1>随时为您的出行提供支持</h1>
+      <p>7×24 小时机票查询与预订服务。您也可以通过 400 电话、企业微信或企业邮箱与我们联系。</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-layout">
+      <div class="contact-form-wrap">
+        <h2>差旅需求咨询</h2>
+        <p class="form-intro">填写以下信息，我们会尽快与您联系。带 <span class="required" aria-hidden="true">*</span> 的为必填项。</p>
+        <form id="contact-form" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="name">称呼 <span class="required" aria-hidden="true">*</span></label>
+              <input id="name" name="name" type="text" autocomplete="name" required maxlength="40" placeholder="如何称呼您">
+            </div>
+            <div class="field">
+              <label for="company">公司／单位 <span class="required" aria-hidden="true">*</span></label>
+              <input id="company" name="company" type="text" autocomplete="organization" required maxlength="80" placeholder="公司全称">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="phone">联系手机 <span class="required" aria-hidden="true">*</span></label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="便于我们及时联系您">
+            </div>
+            <div class="field">
+              <label for="email">电子邮箱</label>
+              <input id="email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="选填">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="from">出发城市 <span class="required" aria-hidden="true">*</span></label>
+              <input id="from" name="from" type="text" required maxlength="40" placeholder="例如：北京">
+            </div>
+            <div class="field">
+              <label for="to">目的城市 <span class="required" aria-hidden="true">*</span></label>
+              <input id="to" name="to" type="text" required maxlength="40" placeholder="例如：上海 / 新加坡">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="date">期望出发日期 <span class="required" aria-hidden="true">*</span></label>
+              <input id="date" name="date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="people">出行人数 <span class="required" aria-hidden="true">*</span></label>
+              <input id="people" name="people" type="number" min="1" max="999" required placeholder="人数">
+            </div>
+          </div>
+          <div class="field">
+            <label for="topic">咨询方向 <span class="required" aria-hidden="true">*</span></label>
+            <select id="topic" name="topic" required>
+              <option value="">请选择</option>
+              <option value="domestic">国内机票</option>
+              <option value="international">国际机票</option>
+              <option value="group">团队机票／舱位申请</option>
+              <option value="travel">企业差旅</option>
+              <option value="gov">政采／LG 业务</option>
+              <option value="other">其他</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">补充说明</label>
+            <textarea id="message" name="message" rows="4" maxlength="1000" placeholder="例如：需要 12 人团队票，希望上午出发，行李有特殊要求。"></textarea>
+          </div>
+          <div class="field field-check">
+            <input id="agree" name="agree" type="checkbox" required>
+            <label for="agree">我同意为本次咨询之目的处理上述信息 <span class="required" aria-hidden="true">*</span></label>
+          </div>
+          <button class="btn btn-primary" type="submit">提交需求 <span aria-hidden="true">→</span></button>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          <p class="form-hint">当前为静态站点演示：表单仅做前端校验，未连接收件系统。请优先拨打 400-182-7836 联系我们。</p>
+        </form>
+      </div>
+      <aside class="contact-aside">
+        <h2>联系方式</h2>
+        <div class="contact-block">
+          <p><strong>服务热线</strong><a href="tel:4001827836">400-182-7836</a></p>
+          <p><strong>联系人</strong>赵生 · <a href="tel:19932694478">19932694478</a></p>
+          <p><strong>传真</strong>010-80880390</p>
+          <p><strong>邮编</strong>101149</p>
+          <p><strong>地址</strong>北京东燕郊数字科创园 210-211-212</p>
+        </div>
+        <div class="aside-note">
+          <h3>支付方式</h3>
+          <p>银行转账、支付宝、现金、信用卡、储蓄卡等多种方式可选，票款结算灵活安全。</p>
+        </div>
+        <div class="aside-note">
+          <h3>免费服务</h3>
+          <p>常年为各大公司、企事业单位免费查询、预订及出票、送票；可代办国航知音卡等航司会员卡，并提供境外办事处机票确认电话。</p>
+        </div>
+        <div class="aside-note">
+          <h3>信息安全</h3>
+          <p>涉及敏感资料时建议先签署保密约定再提供；请勿在表单中填写密码、密钥等信息。</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container">
+      <div class="section-head"><p class="eyebrow">常见问题</p><h2>你可能想先知道</h2></div>
+      <div class="faq">
+        <details><summary>可以预订国际机票和复杂行程吗？</summary><p>可以。公司代理全球 390 多家外国航空公司航班，擅长多段复杂行程设计与报价，并可提供境外办事处机票确认电话。</p></details>
+        <details><summary>团队票和旺季舱位怎么申请？</summary><p>请提供人数、航线与日期，我们会通过长期合作的航司代理网络申请团队价格和紧张舱位，并给出可行方案。</p></details>
+        <details><summary>支持哪些支付方式？</summary><p>支持银行转账、支付宝、现金、信用卡、储蓄卡等方式，可按企业结算习惯选择。</p></details>
+        <details><summary>可以送票或代办会员卡吗？</summary><p>可以。我们常年为企事业单位免费查询、预订、出票及送票，并可免费代办国航知音卡等航空公司会员卡。</p></details>
+        <details><summary>企业差旅如何对接？</summary><p>拨打 400-182-7836 或通过本页表单说明企业规模、常用航线与结算方式，我们会安排专人对接。</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="华顺商旅 首页">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" width="32" height="32"><path d="M4 19l12-4 12-6-5 11-8 2-3 6-2-6-6-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+        <span class="brand-text">华顺商旅<small>HUASHUN TRAVEL</small></span>
+      </a>
+      <p>北京华顺国际旅行社有限公司，专业国内国际机票代理与商务差旅服务商。</p>
+    </div>
+    <nav class="footer-nav" aria-label="页脚导航">
+      <h3>快速导航</h3>
+      <a href="index.html">首页</a><a href="about.html">关于我们</a><a href="index.html#services">业务与服务</a><a href="contact.html">联系我们</a>
+    </nav>
+    <div class="footer-contact">
+      <h3>联系方式</h3>
+      <p>服务热线：<a href="tel:4001827836">400-182-7836</a></p>
+      <p>地址：北京东燕郊数字科创园 210-211-212</p>
+      <p>邮编：101149 · 传真：010-80880390</p>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>© <span id="year">2026</span> 北京华顺国际旅行社有限公司 · 保留所有权利</p>
+    <p>国内国际航空客运一级代理销售公司 · IATA 中国地区会员</p>
+  </div>
+</footer>
+
+<script src="assets/main.js" defer></script>
+</body>
+</html>
