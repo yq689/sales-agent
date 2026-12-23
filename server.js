@@ -12,6 +12,8 @@ const excel = require('./exporter/excel');
 const xlsx = require('./exporter/xlsx');
 const scheduler = require('./scheduler/daily_job');
 const finder = require('./workers/exhibition_finder');
+const xiaokeCfg = require('./xiaoke/config');
+const xiaokeSync = require('./xiaoke/sync');
 
 const PORT = Number(process.env.PORT || 3010);
 const ROOT = __dirname;
@@ -165,6 +167,60 @@ const server = http.createServer(async (req, res) => {
       return fs.createReadStream(fp).pipe(res);
     }
 
+    // ===== 销氪接入模块（独立模块）=====
+    if (p === '/api/v1/sales/xiaoke/status') {
+      const id = auth.requireAuth(req, res, sendJson); if (!id) return;
+      return sendJson(res, 200, { ok: true, ...xiaokeCfg.status(), stats: xiaokeSync.stats() });
+    }
+    if (p === '/api/v1/sales/xiaoke/preview') {
+      const id = auth.requireAuth(req, res, sendJson); if (!id) return;
+      const opts = Object.assign({}, q, req.method === 'POST' ? await body(req) : {});
+      return sendJson(res, 200, xiaokeSync.preview(opts));
+    }
+    if (p === '/api/v1/sales/xiaoke/logs') {
+      const id = auth.requireAuth(req, res, sendJson); if (!id) return;
+      return sendJson(res, 200, { ok: true, logs: xiaokeSync.logs(q.limit) });
+    }
+    if (p === '/api/v1/sales/xiaoke/sync' && req.method === 'POST') {
+      const id = auth.requireAuth(req, res, sendJson); if (!id) return;
+      if (!auth.requirePermission(id, 'sales.job.rerun')) return sendJson(res, 403, { ok: false, code: 'FORBIDDEN', message: '仅经理/管理部可执行销氪同步' });
+      const b = await body(req);
+      const dryRun = b.dryRun === true || b.dryRun === 'true';
+      if (!dryRun && b.confirm !== true) {
+        return sendJson(res, 400, { ok: false, code: 'NEED_CONFIRM', message: '真实推送到销氪需传 confirm=true；可先用 dryRun=true 预览' });
+      }
+      const r = await xiaokeSync.sync({ ...b, operator: id.username });
+      audit(id.username, 'xiaoke.sync', '', JSON.stringify({ dryRun, total: r.total, success: r.success, failed: r.failed }));
+      return sendJson(res, 200, r);
+    }
+
+    // ===== 销氪内嵌独立模块接口（供销氪 iframe 调用，免二次登录）=====
+    if (p === '/api/v1/sales/xiaoke/embed/status') {
+      return sendJson(res, 200, { ok: true, ...xiaokeCfg.status(), stats: xiaokeSync.stats() });
+    }
+    if (p === '/api/v1/sales/xiaoke/embed/leads') {
+      const leads = xiaokeSync.candidates({ limit: q.limit || 30, keyword: q.keyword, industry: q.industry, city: q.city, onlyWithPhone: q.onlyWithPhone !== 'false' });
+      return sendJson(res, 200, {
+        ok: true, total: leads.length,
+        leads: leads.map(l => ({
+          id: l.id, name_cn: l.name_cn, city: l.city, industry_label: l.industry_label,
+          website: l.website, score: l.score, recommendation: l.recommendation,
+          phones: (l.phones || []).filter(x => x.source_url && x.source_level && x.source_level !== 'F')
+            .map(x => ({ number: x.raw_number, type: x.phone_type, source_url: x.source_url, source_level: x.source_level })),
+          synced: !!db().prepare("SELECT 1 FROM xiaoke_sync_log WHERE company_id=? AND status='success'").get(l.id)
+        }))
+      });
+    }
+    if (p === '/api/v1/sales/xiaoke/embed/push' && req.method === 'POST') {
+      const b = await body(req);
+      const cid = Number(b.companyId);
+      if (!cid) return sendJson(res, 400, { ok: false, code: 'BAD_REQUEST', message: '缺少 companyId' });
+      if (b.confirm !== true) return sendJson(res, 400, { ok: false, code: 'NEED_CONFIRM', message: '推送到销氪需 confirm=true' });
+      const r = await xiaokeSync.sync({ companyIds: [cid], onlyWithPhone: false, confirm: true, operator: 'xiaoke-embed' });
+      audit('xiaoke-embed', 'xiaoke.embed.push', String(cid), JSON.stringify({ success: r.success, failed: r.failed }));
+      return sendJson(res, 200, r);
+    }
+
     // ===== 审计（管理部）=====
     if (p === '/api/v1/sales/audit') {
       const id = auth.requireAuth(req, res, sendJson); if (!id) return;
@@ -178,6 +234,13 @@ const server = http.createServer(async (req, res) => {
       const rel = p.replace('/static/', '');
       const safe = path.normalize(rel).replace(/^(\.\.[\/\\])+/, '');
       return sendFile(res, path.join(FRONTEND, safe));
+    }
+    // 销氪内嵌独立模块
+    if (p === '/embed/xiaoke' || p === '/embed/xiaoke/') return sendFile(res, path.join(ROOT, 'xiaoke-embed', 'index.html'));
+    if (p.startsWith('/static-xiaoke/')) {
+      const rel = p.replace('/static-xiaoke/', '');
+      const safe = path.normalize(rel).replace(/^(\.\.[\/\\])+/, '');
+      return sendFile(res, path.join(ROOT, 'xiaoke-embed', safe));
     }
     return sendJson(res, 404, { ok: false, code: 'NOT_FOUND' });
   } catch (e) {

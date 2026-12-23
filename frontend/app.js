@@ -38,10 +38,11 @@ const App = (function () {
   function go(view) {
     document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('active', b.dataset.view === view));
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + view));
-    $('crumb').textContent = { dashboard: '工作台', pool: '共享线索池', mine: '我的线索', batches: '每日批次', admin: '管理统计' }[view];
+    $('crumb').textContent = { dashboard: '工作台', pool: '共享线索池', mine: '我的线索', batches: '每日批次', xiaoke: '销氪接入', admin: '管理统计' }[view];
     if (view === 'dashboard') loadDashboard();
     if (view === 'mine') loadMine();
     if (view === 'batches') loadBatches();
+    if (view === 'xiaoke') loadXiaoke();
     if (view === 'admin') loadAdmin();
   }
 
@@ -165,6 +166,40 @@ const App = (function () {
       (audit.rows || []).slice(0, 30).map(a => `<tr><td>${esc(a.created_at)}</td><td>${esc(a.actor)}</td><td>${esc(a.action)}</td><td>${esc(a.target)}</td><td>${esc(a.detail)}</td></tr>`).join('') + '</tbody></table></div>';
   }
 
+  // ===== 销氪接入模块 =====
+  async function loadXiaoke() {
+    const [st, logs] = await Promise.all([api('/api/v1/sales/xiaoke/status'), api('/api/v1/sales/xiaoke/logs?limit=20')]);
+    $('xkBadge').textContent = st.configured ? '接口已配置' : '待配置凭据';
+    $('xkConfig').innerHTML = '<div>接口地址：<b>' + esc(st.endpoint) + '</b>　鉴权模式：' + esc(st.authMode) + '　typeSea：' + esc(st.typeSea) + '</div>' +
+      '<div>pid：' + esc(st.pid || '未设置') + '　wid：' + esc(st.wid || '未设置') + '　公海ID：' + esc(st.publicSeaId || '未设置（默认私海）') + '</div>' +
+      '<div>线索来源标识：' + esc(st.clueSource) + '　凭证：' + (st.hasToken ? '已配置' : '未配置') + '</div>' +
+      (st.configured ? '<div>同步统计：成功 ' + st.stats.success + ' · 失败 ' + st.stats.failed + ' · 试运行 ' + st.stats.dryRun + '</div>'
+        : '<div style="color:#b45309">缺少：' + esc(st.missing.join('、')) + '。请在 ' + esc(st.configFile) + ' 配置（或设置 XIAOKE_* 环境变量），未配置时仅可预览、不会真实推送。</div>');
+    $('xkLogs').innerHTML = '<div class="table-wrap"><table><thead><tr><th>时间</th><th>企业</th><th>状态</th><th>销氪线索key</th><th>操作人</th><th>说明</th></tr></thead><tbody>' +
+      ((logs.logs || []).map(l => `<tr><td>${esc(l.created_at)}</td><td>${esc(l.company_name)}</td><td>${esc(l.status)}</td><td>${esc(l.clue_key || '—')}</td><td>${esc(l.operator || '—')}</td><td>${esc(l.error || '—')}</td></tr>`).join('') || '<tr><td colspan="6">暂无同步记录</td></tr>') +
+      '</tbody></table></div>';
+    xiaokePreview();
+  }
+  async function xiaokePreview() {
+    const r = await api('/api/v1/sales/xiaoke/preview?limit=10');
+    $('xkPreview').innerHTML = (r.items || []).map(x => {
+      const ci = x.clueInfo || {};
+      const phones = (ci.s_telephone || []).concat(ci.s_mobile_phone || []);
+      return '<div class="lead-card"><div class="lead-head"><b>' + esc(x.companyName) + '</b>' + recoBadge(x.recommendation) + '<span class="score">' + x.score + '分</span></div>' +
+        '<div class="lead-meta">城市：' + esc(x.city || '—') + '　行业：' + esc(x.industry || '—') + '　电话：' + (phones.length ? esc(phones.join(' / ')) : '未公开电话') + '</div>' +
+        '<div class="lead-meta">字段映射：' + Object.keys(ci).map(k => '<span class="tag">' + esc(k) + '</span>').join('') + '</div>' +
+        '<div class="lead-meta">来源：' + esc((x.evidence && x.evidence.phoneSources || []).join(' | ') || '无公开电话来源') + '</div></div>';
+    }).join('') || '暂无符合条件的企业（需有 A–E 级可溯源公开电话）';
+  }
+  async function xiaokeSync(dryRun) {
+    if (!dryRun && !confirm('确认真实推送到销氪？将按销氪「新建线索」接口创建线索，请先在销氪配置去重规则。')) return;
+    toast(dryRun ? '正在试运行…' : '正在推送到销氪…');
+    const r = await api('/api/v1/sales/xiaoke/sync', { method: 'POST', body: JSON.stringify({ dryRun, confirm: !dryRun, limit: 10 }) });
+    if (r.ok) toast((dryRun ? '试运行完成：' : '推送完成：') + '成功 ' + r.success + ' · 失败 ' + r.failed + ' · 跳过 ' + r.skipped);
+    else toast('未执行：' + (r.message || '未知错误'));
+    loadXiaoke();
+  }
+
   function exportExcel() { window.location.href = '/api/v1/sales/export'; toast('正在导出 27 列 Excel'); }
 
   async function init() {
@@ -184,5 +219,5 @@ const App = (function () {
   }
   document.addEventListener('DOMContentLoaded', init);
 
-  return { go, searchPool, claim, release, detail, closeModal, followup, rerun, logout };
+  return { go, searchPool, claim, release, detail, closeModal, followup, rerun, logout, xiaokePreview, xiaokeSync };
 })();

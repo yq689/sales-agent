@@ -32,6 +32,7 @@
       <button class="nav-item" data-view="pool"><span class="ico">◎</span>共享线索池</button>
       <button class="nav-item" data-view="mine"><span class="ico">✦</span>我的线索</button>
       <button class="nav-item" data-view="batches"><span class="ico">▤</span>每日批次</button>
+      <button class="nav-item" data-view="xiaoke"><span class="ico">⇄</span>销氪接入</button>
       <button class="nav-item admin-only" data-view="admin"><span class="ico">⚙</span>管理统计</button>
     </nav>
     <div class="side-foot">
@@ -105,6 +106,35 @@
       <div class="panel">
         <div class="panel-hd"><h3>每日批次与执行状态</h3><button id="rerunBtn" class="btn btn-outline admin-only">手动重跑</button></div>
         <div id="batchList" class="batch-list">加载中…</div>
+      </div>
+    </section>
+
+    <!-- 销氪接入模块 -->
+    <section id="view-xiaoke" class="view">
+      <div class="hero">
+        <div>
+          <h2>销氪接入模块</h2>
+          <p>按销氪「新建线索」API 把智能体的真实企业线索写入销氪，支持字段映射预览、幂等推送与同步日志。独立内嵌页：<a href="/embed/xiaoke" target="_blank" style="color:#fff;text-decoration:underline">/embed/xiaoke</a></p>
+        </div>
+        <button class="btn btn-primary" onclick="App.xiaokePreview()">预览字段映射</button>
+      </div>
+      <div class="panel">
+        <div class="panel-hd"><h3>接入状态</h3><span id="xkBadge" class="badge">检测中…</span></div>
+        <div id="xkConfig" class="batch-summary">加载中…</div>
+      </div>
+      <div class="panel">
+        <div class="panel-hd">
+          <h3>待同步线索（有可溯源公开电话优先）</h3>
+          <div>
+            <button class="btn btn-outline" onclick="App.xiaokeSync(true)">试运行（不发送）</button>
+            <button class="btn btn-primary" onclick="App.xiaokeSync(false)">真实推送到销氪</button>
+          </div>
+        </div>
+        <div id="xkPreview" class="lead-list">点击「预览字段映射」查看待推送内容</div>
+      </div>
+      <div class="panel">
+        <div class="panel-hd"><h3>同步日志</h3></div>
+        <div id="xkLogs" class="audit-list">加载中…</div>
       </div>
     </section>
 

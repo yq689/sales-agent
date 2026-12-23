@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>销售部智能体 · 海外展会客源（销氪模块）</title>
+<link rel="stylesheet" href="/static-xiaoke/style.css?v=1">
+</head>
+<body>
+<div class="xk-wrap">
+  <header class="xk-hd">
+    <div>
+      <h1>海外展会客源 · 智能寻客</h1>
+      <p>销氪接入模块｜真实企业数据 · 可溯源公开电话 · 一键写入销氪线索</p>
+    </div>
+    <div id="xkStatus" class="xk-status">检测接入状态中…</div>
+  </header>
+
+  <div class="xk-bar">
+    <input id="kw" placeholder="搜索企业名称 / 主营产品">
+    <select id="industry">
+      <option value="all">全部行业</option>
+      <option value="heavy">重工</option><option value="tech">科技</option>
+      <option value="robot">机器人</option><option value="energy">能源</option>
+      <option value="medical">医疗</option><option value="logistics">物流货代</option>
+    </select>
+    <label class="xk-chk"><input type="checkbox" id="onlyPhone" checked> 仅看有真实电话</label>
+    <button id="searchBtn" class="btn btn-primary">查询</button>
+    <span id="resultCount" class="xk-count"></span>
+  </div>
+
+  <div id="list" class="xk-list">加载中…</div>
+  <div class="xk-note">
+    <b>数据真实性：</b>企业名称、官网、电话均来自公开可溯源渠道，每条电话附来源 URL 与等级；无公开电话显示「未公开电话」，绝不编造。
+    推送前请确认销氪中的线索去重规则与字段映射。
+  </div>
+</div>
+<div id="toast" class="xk-toast hidden"></div>
+<script src="/static-xiaoke/app.js?v=1"></script>
+</body>
+</html>

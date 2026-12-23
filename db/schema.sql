@@ -154,9 +154,26 @@ CREATE TABLE IF NOT EXISTS audit (
   created_at TEXT NOT NULL
 );
 
+-- 销氪（Xiaoke CRM）接入模块同步日志
+CREATE TABLE IF NOT EXISTS xiaoke_sync_log (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  company_id INTEGER NOT NULL REFERENCES companies(id),
+  company_name TEXT NOT NULL,
+  clue_key TEXT,
+  status TEXT NOT NULL,               -- success/failed/dry_run
+  dry_run INTEGER NOT NULL DEFAULT 0,
+  payload_json TEXT,
+  response_json TEXT,
+  error TEXT,
+  operator TEXT,
+  created_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_comp_industry ON companies(industry);
 CREATE INDEX IF NOT EXISTS idx_comp_city ON companies(city);
 CREATE INDEX IF NOT EXISTS idx_comp_reco ON companies(recommendation);
 CREATE INDEX IF NOT EXISTS idx_pool_status ON lead_pool(status);
 CREATE INDEX IF NOT EXISTS idx_pool_assignee ON lead_pool(assigned_to);
 CREATE INDEX IF NOT EXISTS idx_phone_comp ON phones(company_id);
+CREATE INDEX IF NOT EXISTS idx_xiaoke_comp ON xiaoke_sync_log(company_id);
+CREATE INDEX IF NOT EXISTS idx_xiaoke_status ON xiaoke_sync_log(status);

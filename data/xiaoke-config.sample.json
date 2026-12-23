@@ -1,0 +1,12 @@
+{
+  "endpoint": "https://api.oem.xiaoke.cn/api/services/1_0/rest/clue/create",
+  "authMode": "accesstoken_query",
+  "authHeaderName": "Authorization",
+  "accessToken": "",
+  "pid": "",
+  "wid": "",
+  "publicSeaId": "",
+  "typeSea": 3,
+  "clueSource": "销售部智能体-海外展会客源",
+  "timeoutMs": 10000
+}

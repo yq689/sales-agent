@@ -20,3 +20,6 @@ Thumbs.db
 # 临时文件
 *.tmp
 _tmp*
+
+# 销氪 API 凭据（禁止提交到仓库）
+data/xiaoke-config.json
